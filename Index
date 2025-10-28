@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Company Dashboard</title>
+<style>
+  body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: #f6f7fb;
+    color: #222;
+  }
+
+  .dashboard {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  /* Top Date Bar */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    border-radius: 14px;
+    padding: 12px 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+
+  .topbar .logo {
+    font-weight: 600;
+    font-size: 1.2rem;
+  }
+
+  /* Announcement Bar */
+  .announcement {
+    background: linear-gradient(90deg, #5d8efc, #6cd9ff);
+    color: #fff;
+    border-radius: 14px;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 500;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  }
+  .announcement span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Cards Row */
+  .cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .card {
+    flex: 1;
+    min-width: 260px;
+    background: #fff;
+    border-radius: 14px;
+    padding: 25px 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+  }
+  .card h3 {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #666;
+  }
+  .card .value {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 8px 0;
+  }
+  .in-stock {
+    display: inline-flex;
+    align-items: center;
+    background: #e7f9ec;
+    color: #28a745;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+  .return-down {
+    color: #e74c3c;
+    font-size: 0.9rem;
+  }
+  .youtube-bar {
+    margin-top: 12px;
+  }
+  .yt-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+  }
+  .yt-progress {
+    height: 8px;
+    background: #eee;
+    border-radius: 6px;
+    margin: 6px 0 14px;
+    overflow: hidden;
+  }
+  .yt-progress div {
+    height: 100%;
+    border-radius: 6px;
+  }
+
+  /* Quote */
+  .quote {
+    background: #fff;
+    border-left: 5px solid #f5c542;
+    border-radius: 10px;
+    padding: 20px;
+    font-style: italic;
+    font-weight: 500;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+  }
+
+  @media(max-width: 768px) {
+    .cards {
+      flex-direction: column;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="dashboard">
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="logo">↑</div>
+    <div class="date" id="dateDisplay"></div>
+  </div>
+
+  <!-- Announcement -->
+  <div class="announcement">
+    <span>🔔 New Update: <strong>Product restock arriving tomorrow!</strong></span>
+    <span>📢</span>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="cards">
+    <div class="card">
+      <h3>Product Stocks Count</h3>
+      <div class="value" id="stockCount">14,582</div>
+      <div class="in-stock">In Stock</div>
+    </div>
+    <div class="card">
+      <h3>Return Count</h3>
+      <div class="value" id="returnCount">352</div>
+      <div class="return-down">↓ 5% this week</div>
+    </div>
+    <div class="card">
+      <h3>YouTube Subscribers Count</h3>
+      <div class="youtube-bar">
+        <div class="yt-label">
+          <span>Our Channel</span>
+          <span>1.2M</span>
+        </div>
+        <div class="yt-progress"><div style="width:70%; background:#ff0000;"></div></div>
+
+        <div class="yt-label">
+          <span>Competitor Channel</span>
+          <span>850K</span>
+        </div>
+        <div class="yt-progress"><div style="width:50%; background:#999;"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Daily Quote -->
+  <div class="quote" id="dailyQuote">
+    “Success doesn’t come from what you do occasionally; it comes from what you do consistently.”
+  </div>
+</div>
+
+<script>
+  // Date Display
+  const dateDisplay = document.getElementById("dateDisplay");
+  const today = new Date();
+  const options = { year: "numeric", month: "long", day: "numeric" };
+  dateDisplay.textContent = today.toLocaleDateString("en-US", options);
+
+  // Optional: Daily quote rotation
+  const quotes = [
+    "Success doesn’t come from what you do occasionally; it comes from what you do consistently.",
+    "Discipline beats motivation — every single day.",
+    "Small steps daily lead to big results.",
+    "Great things take time — stay consistent.",
+    "Don’t watch the clock; do what it does. Keep going."
+  ];
+  document.getElementById("dailyQuote").textContent =
+    "“" + quotes[Math.floor(Math.random() * quotes.length)] + "”";
+</script>
+</body>
+</html>
